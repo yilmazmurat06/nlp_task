@@ -21,23 +21,23 @@ class JobMatcherLLM:
         self.prompt_template = PromptTemplate(
             input_variables=["resume_attributes", "job_description"],
             template="""
-Sen bir İnsan Kaynakları asistanısın. Aşağıda bir adayın özgeçmişinden çıkarılan nitelikler (NER çıktıları) ve bir iş ilanı metni verilmiştir.
-Lütfen adayın nitelikleri ile iş ilanının gereksinimlerini karşılaştırarak 0 ile 100 arasında bir uygunluk skoru hesapla.
-Ayrıca bu skorun nedenini kısa bir şekilde açıkla. 
-Çıktıyı sadece JSON formatında ver.
+                Sen bir İnsan Kaynakları asistanısın. Aşağıda bir adayın özgeçmişinden çıkarılan nitelikler (NER çıktıları) ve bir iş ilanı metni verilmiştir.
+                Lütfen adayın nitelikleri ile iş ilanının gereksinimlerini karşılaştırarak 0 ile 100 arasında bir uygunluk skoru hesapla.
+                Ayrıca bu skorun nedenini kısa bir şekilde açıkla. 
+                Çıktıyı sadece JSON formatında ver.
 
-Özgeçmiş Nitelikleri:
-{resume_attributes}
+                Özgeçmiş Nitelikleri:
+                {resume_attributes}
 
-İş İlanı:
-{job_description}
+                İş İlanı:
+                {job_description}
 
-JSON Formatı:
-{{
-    "skor": <0-100 arasi sayi>,
-    "aciklama": "<neden uyumlu veya uyumsuz olduğuna dair kisa aciklama>"
-}}
-"""
+                JSON Formatı:
+                {{
+                    "skor": <0-100 arasi sayi>,
+                    "aciklama": "<neden uyumlu veya uyumsuz olduğuna dair kisa aciklama>"
+                }}
+                """
         )
 
     def evaluate_match(self, resume_attributes, job_description):
