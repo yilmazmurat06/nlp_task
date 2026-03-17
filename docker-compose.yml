@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    environment:
+      # Çevresel değişkenler ile LLM konfigürasyonuna müdahale edilebilir
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - LLM_BASE_URL=${LLM_BASE_URL}
+      - LLM_MODEL=${LLM_MODEL}
+      - CHROMA_PERSIST_DIR=/app/data/chroma_db
+    restart: unless-stopped
